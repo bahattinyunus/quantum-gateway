@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel, depolarizing_error, thermal_relaxation_error, amplitude_damping_error
+from qiskit.quantum_info import Statevector, state_fidelity
 
 def create_noise_model(prob_1q, prob_2q, t1=50e-6, t2=70e-6, gate_time=50e-9):
     """
@@ -67,7 +68,6 @@ def run_noise_analysis():
         rho_noisy = result.get_statevector()
         
         # İdeal tecelli ile karşılaştırma
-        from qiskit.quantum_info import Statevector
         ideal_qc = QuantumCircuit(1)
         ideal_qc.h(0)
         rho_ideal = Statevector.from_instruction(ideal_qc)
